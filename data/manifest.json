@@ -1,0 +1,37 @@
+{
+  "dataset": "UBL Insurers - Policy Wordings",
+  "index_page": "https://ublinsurers.com/media/policy-wordings",
+  "snapshot_date": "2026-12-06",
+  "files": [
+    {
+      "file": "Domestic-Air-Travel-Policy-Wording.pdf",
+      "sha256": "ae80d89e9b74db65e7a071025f62f9300f9fcad3274ed324b424840af0f52413",
+      "bytes": 5802541,
+      "source": "https://ublinsurers.com/media/policy-wordings/Domestic-Air-Travel-Policy-Wording.pdf"
+    },
+    {
+      "file": "Home-Insurance-Policy-Wording.pdf",
+      "sha256": "8d2a051fcdd9761e7e63652d6b16740b026e6217d477a2b9cc94dfac2b6375f3",
+      "bytes": 2401417,
+      "source": "https://ublinsurers.com/media/policy-wordings/Home-Insurance-Policy-Wording.pdf"
+    },
+    {
+      "file": "Motor-Insurance-Policy-Wording.pdf",
+      "sha256": "3b9719692ad6295ce6b69f67fcb2b63057975bb354e5508c28015323e751f660",
+      "bytes": 1072513,
+      "source": "https://ublinsurers.com/media/policy-wordings/Motor-Insurance-Policy-Wording.pdf"
+    },
+    {
+      "file": "Personal-Accident-Insurance-Policy-Wording.pdf",
+      "sha256": "3f9e8ee930dad928b48894b258f801da8a1fd67f9fdee281f2749f1b0d77d54d",
+      "bytes": 546289,
+      "source": "https://ublinsurers.com/media/policy-wordings/Personal-Accident-Insurance-Policy-Wording.pdf"
+    },
+    {
+      "file": "Policy-Wording-ScheduleEx.-Countries.pdf",
+      "sha256": "cdc020b0c31acdd9fee680f6cd986eac1fb958dc4a6dcedf0549f0f70a7a0880",
+      "bytes": 860993,
+      "source": "https://ublinsurers.com/media/policy-wordings/Policy-Wording-ScheduleEx.-Countries.pdf"
+    }
+  ]
+}
