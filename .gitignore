@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+evaluation/.judge_cache/
+loadtest/results/raw/
+*.log
