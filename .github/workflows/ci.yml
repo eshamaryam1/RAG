@@ -1,0 +1,60 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  unit-and-config:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -r tests/requirements.txt
+      - run: pytest -q tests
+      - name: Validate compose file
+        run: cp .env.example .env && docker compose config --quiet
+      - name: Validate Prometheus config and alert rules
+        run: |
+          docker run --rm -v "$PWD/monitoring/prometheus:/p" --entrypoint promtool prom/prometheus:v3.3.0 check config /p/prometheus.yml
+      - name: Dashboards are up to date
+        run: python monitoring/grafana/generate_dashboards.py && git diff --exit-code monitoring/grafana/dashboards
+
+  build:
+    runs-on: ubuntu-latest
+    needs: unit-and-config
+    steps:
+      - uses: actions/checkout@v4
+      - run: cp .env.example .env && docker compose build
+
+  # Quality gate: bring the stack up, index the corpus and run the automated RAG evaluation.
+  # Fails the pipeline if quality regresses below the committed baseline (evaluation/baseline.json).
+  rag-regression:
+    runs-on: ubuntu-latest
+    needs: build
+    env:
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: key
+        run: echo "present=$([ -n "$LLM_API_KEY" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - name: Start stack
+        if: steps.key.outputs.present == 'true'
+        run: |
+          cp .env.example .env
+          docker compose up --build -d
+          python scripts/wait_ready.py --timeout 900
+      - name: Evaluate
+        if: steps.key.outputs.present == 'true'
+        run: docker compose --profile eval run --rm evaluator python run_eval.py --config ci --workers 2 --pace 2
+      - name: Regression gate
+        if: steps.key.outputs.present == 'true'
+        run: python evaluation/check_regression.py evaluation/results/ci/summary.json evaluation/baseline.json
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.key.outputs.present == 'true'
+        with: { name: rag-eval, path: evaluation/results/ci }
+      - if: always()
+        run: docker compose down -v
