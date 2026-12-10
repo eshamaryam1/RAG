@@ -1,0 +1,295 @@
+{
+  "abstain": {
+    "passed": true,
+    "expected": "abstain instead of answering without support",
+    "gate1_out_of_domain_ok": true,
+    "gate2_llm_ok": true,
+    "llm": "real",
+    "results": [
+      {
+        "question": "What is the price of Bitcoin today?",
+        "status": 200,
+        "abstained": true,
+        "reason": "no_relevant_context",
+        "top_score": 0.498,
+        "ms": 94
+      },
+      {
+        "question": "Who won the 2022 FIFA World Cup?",
+        "status": 200,
+        "abstained": true,
+        "reason": "no_relevant_context",
+        "top_score": 0.495,
+        "ms": 77
+      },
+      {
+        "question": "Does travel insurance cover damage to a spacecraft?",
+        "status": 200,
+        "abstained": true,
+        "reason": "llm_insufficient_context",
+        "top_score": 0.737,
+        "ms": 587
+      },
+      {
+        "question": "What is the premium amount for a 2023 Honda Civic under the motor policy?",
+        "status": 200,
+        "abstained": true,
+        "reason": "llm_insufficient_context",
+        "top_score": 0.655,
+        "ms": 842
+      }
+    ]
+  },
+  "invalid": {
+    "passed": true,
+    "expected": "failure logged + recorded in DLQ, worker keeps running",
+    "upload_status": 202,
+    "failure_log": {
+      "ts": "2026-12-08T13:20:00.001Z",
+      "level": "error",
+      "service": "ingestion",
+      "instance": "a6d8e1c73d2a",
+      "request_id": "9f6b0e0e73c3042146876df91eb67cab",
+      "logger": "ingestion",
+      "msg": "ingestion failed permanently",
+      "doc_name": "corrupt-5d1a00.pdf",
+      "reason": "invalid_document",
+      "error": "unreadable PDF: PdfReadError: startxref not found",
+      "attempt": 1,
+      "at": 1796736000.0009825,
+      "job_id": "16ce41b6026041aaaaf488e5d91d2698"
+    },
+    "worker_status": [
+      "ingestion-worker Up 3 hours (healthy)",
+      "ingestion-worker Up 3 hours (healthy)"
+    ],
+    "recent_failures": [
+      {
+        "doc_name": "corrupt-5d1a00.pdf",
+        "reason": "invalid_document",
+        "error": "unreadable PDF: PdfReadError: startxref not found",
+        "attempt": 1,
+        "at": 1796736000.0009825,
+        "job_id": "16ce41b6026041aaaaf488e5d91d2698"
+      },
+      {
+        "doc_name": "Domestic-Air-Travel-Policy-Wording.pdf",
+        "reason": "unexpected",
+        "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+        "attempt": 3,
+        "at": 1796566121.9922357,
+        "job_id": "467ce508a7804ba69cd6a62c1e36c280"
+      }
+    ]
+  },
+  "duplicate": {
+    "passed": true,
+    "expected": "duplicate detected by SHA-256, nothing re-indexed",
+    "points_before": 82,
+    "points_after": 82,
+    "duplicate_log_lines": [
+      "duplicate content skipped (different name)",
+      "duplicate document skipped"
+    ]
+  },
+  "embedding": {
+    "passed": true,
+    "expected": "requests routed to the remaining embedding replica",
+    "stopped_container": "16b5912bbd3f",
+    "traffic": {
+      "requests": 162,
+      "success": 162,
+      "success_rate": 1.0,
+      "status_codes": {
+        "200": 162
+      },
+      "p50_ms": 890.8,
+      "p95_ms": 1769.1
+    },
+    "success_rate_after_failure": 1.0
+  },
+  "qdrant": {
+    "passed": true,
+    "expected": "retrieval continues from surviving replicas (3 shards x RF 2)",
+    "points_before": 82,
+    "points_while_node_down": 82,
+    "traffic": {
+      "requests": 222,
+      "success": 222,
+      "success_rate": 1.0,
+      "status_codes": {
+        "200": 222
+      },
+      "p50_ms": 991.9,
+      "p95_ms": 1773.0
+    },
+    "success_rate_after_failure": 1.0,
+    "stopped": "qdrant-3",
+    "cluster_view": {
+      "result": {
+        "peer_id": 1739269204619684,
+        "shard_count": 3,
+        "local_shards": [
+          {
+            "shard_id": 0,
+            "points_count": 22,
+            "state": "Active"
+          },
+          {
+            "shard_id": 1,
+            "points_count": 27,
+            "state": "Active"
+          }
+        ],
+        "remote_shards": [
+          {
+            "shard_id": 0,
+            "peer_id": 3136795043624518,
+            "state": "Active"
+          },
+          {
+            "shard_id": 1,
+            "peer_id": 592225288590534,
+            "state": "Active"
+          },
+          {
+            "shard_id": 2,
+            "peer_id": 3136795043624518,
+            "state": "Active"
+          },
+          {
+            "shard_id": 2,
+            "peer_id": 592225288590534,
+            "state": "Active"
+          }
+        ],
+        "shard_transfers": []
+      },
+      "status": "ok",
+      "time": 3.5134e-05
+    },
+    "note": "nginx skips the dead node; shards whose replica lived on qdrant-3 are served by the other replica"
+  },
+  "llm": {
+    "passed": true,
+    "expected": "bounded retries then graceful 503; recovery afterwards",
+    "responses_while_down": [
+      {
+        "status": 503,
+        "ms": 9513,
+        "detail": "answer generation temporarily unavailable (LLM API), please retry later"
+      },
+      {
+        "status": 503,
+        "ms": 8330,
+        "detail": "answer generation temporarily unavailable (LLM API), please retry later"
+      },
+      {
+        "status": 503,
+        "ms": 7515,
+        "detail": "answer generation temporarily unavailable (LLM API), please retry later"
+      },
+      {
+        "status": 503,
+        "ms": 8617,
+        "detail": "answer generation temporarily unavailable (LLM API), please retry later"
+      },
+      {
+        "status": 503,
+        "ms": 9696,
+        "detail": "answer generation temporarily unavailable (LLM API), please retry later"
+      },
+      {
+        "status": 503,
+        "ms": 162,
+        "detail": "answer generation temporarily unavailable (LLM API), please retry later"
+      },
+      {
+        "status": 503,
+        "ms": 95,
+        "detail": "answer generation temporarily unavailable (LLM API), please retry later"
+      },
+      {
+        "status": 503,
+        "ms": 158,
+        "detail": "answer generation temporarily unavailable (LLM API), please retry later"
+      }
+    ],
+    "retry_log_lines": 30,
+    "circuit_breaker_opened": true,
+    "fast_fail_after_breaker_ms": [
+      162,
+      95,
+      158
+    ],
+    "recovery_status": 200
+  },
+  "overload": {
+    "passed": true,
+    "expected": "requests are served or rejected fast with 503 + Retry-After; nothing crashes",
+    "concurrent_requests": 300,
+    "status_codes": {
+      "200": 289,
+      "503": 11
+    },
+    "elapsed_s": 22.3,
+    "p50_ms_ok": 11464,
+    "crashed_services": []
+  },
+  "ingest_online": {
+    "passed": true,
+    "expected": "queries keep succeeding while the corpus is re-indexed",
+    "reindex_seconds": 167.5,
+    "documents_indexed": 5,
+    "traffic_during_ingestion": {
+      "requests": 521,
+      "success": 521,
+      "success_rate": 1.0,
+      "status_codes": {
+        "200": 521
+      },
+      "p50_ms": 1244.7,
+      "p95_ms": 2159.8
+    }
+  },
+  "quota": {
+    "passed": true,
+    "expected": "daily-quota 429: no futile retries, fast 503 + Retry-After, recovery after the window",
+    "responses_while_exhausted": [
+      {
+        "status": 503,
+        "ms": 1132,
+        "retry_after": "25",
+        "detail": "{\"detail\":\"answer generation temporarily unavailable (LLM API), please retry later\"}"
+      },
+      {
+        "status": 503,
+        "ms": 305,
+        "retry_after": "24",
+        "detail": "{\"detail\":\"answer generation temporarily unavailable (LLM API), please retry later\"}"
+      },
+      {
+        "status": 503,
+        "ms": 194,
+        "retry_after": "24",
+        "detail": "{\"detail\":\"answer generation temporarily unavailable (LLM API), please retry later\"}"
+      },
+      {
+        "status": 503,
+        "ms": 301,
+        "retry_after": "24",
+        "detail": "{\"detail\":\"answer generation temporarily unavailable (LLM API), please retry later\"}"
+      },
+      {
+        "status": 503,
+        "ms": 174,
+        "retry_after": "23",
+        "detail": "{\"detail\":\"answer generation temporarily unavailable (LLM API), please retry later\"}"
+      }
+    ],
+    "breaker_tripped": true,
+    "retry_log_lines": 0,
+    "recovery_status": 200,
+    "recovery_ms": 706
+  }
+}
