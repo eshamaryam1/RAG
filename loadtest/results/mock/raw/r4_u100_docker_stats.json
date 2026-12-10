@@ -1,0 +1,104 @@
+{
+  "embedding": {
+    "cpu_avg_pct": 75.88583333333334,
+    "cpu_max_pct": 154.49,
+    "mem_avg_mib": 1416.5416666666667,
+    "mem_max_mib": 1431.5
+  },
+  "prometheus": {
+    "cpu_avg_pct": 3.6891666666666665,
+    "cpu_max_pct": 6.09,
+    "mem_avg_mib": 141.38333333333333,
+    "mem_max_mib": 143.0
+  },
+  "generation": {
+    "cpu_avg_pct": 82.10083333333334,
+    "cpu_max_pct": 147.79000000000002,
+    "mem_avg_mib": 192.74500000000003,
+    "mem_max_mib": 215.65999999999997
+  },
+  "mock-llm": {
+    "cpu_avg_pct": 21.882499999999997,
+    "cpu_max_pct": 48.03,
+    "mem_avg_mib": 59.92083333333333,
+    "mem_max_mib": 70.07
+  },
+  "qdrant-1": {
+    "cpu_avg_pct": 12.590833333333334,
+    "cpu_max_pct": 24.75,
+    "mem_avg_mib": 375.6666666666667,
+    "mem_max_mib": 379.5
+  },
+  "loki": {
+    "cpu_avg_pct": 6.785833333333333,
+    "cpu_max_pct": 21.74,
+    "mem_avg_mib": 215.10000000000002,
+    "mem_max_mib": 232.0
+  },
+  "cadvisor": {
+    "cpu_avg_pct": 0.17250000000000001,
+    "cpu_max_pct": 0.72,
+    "mem_avg_mib": 40.08583333333333,
+    "mem_max_mib": 41.58
+  },
+  "redis": {
+    "cpu_avg_pct": 1.4916666666666665,
+    "cpu_max_pct": 6.57,
+    "mem_avg_mib": 28.792500000000004,
+    "mem_max_mib": 29.94
+  },
+  "api": {
+    "cpu_avg_pct": 112.13,
+    "cpu_max_pct": 192.42000000000002,
+    "mem_avg_mib": 222.18999999999997,
+    "mem_max_mib": 248.15
+  },
+  "retrieval": {
+    "cpu_avg_pct": 114.33333333333333,
+    "cpu_max_pct": 156.01,
+    "mem_avg_mib": 364.8633333333334,
+    "mem_max_mib": 379.84000000000003
+  },
+  "ingestion-worker": {
+    "cpu_avg_pct": 8.1625,
+    "cpu_max_pct": 49.79,
+    "mem_avg_mib": 136.27583333333334,
+    "mem_max_mib": 144.49
+  },
+  "grafana": {
+    "cpu_avg_pct": 1.1108333333333333,
+    "cpu_max_pct": 5.47,
+    "mem_avg_mib": 181.02499999999998,
+    "mem_max_mib": 182.2
+  },
+  "alertmanager": {
+    "cpu_avg_pct": 0.19333333333333336,
+    "cpu_max_pct": 0.51,
+    "mem_avg_mib": 27.258333333333336,
+    "mem_max_mib": 27.32
+  },
+  "gateway": {
+    "cpu_avg_pct": 13.516666666666666,
+    "cpu_max_pct": 30.31,
+    "mem_avg_mib": 41.73166666666666,
+    "mem_max_mib": 43.39
+  },
+  "alloy": {
+    "cpu_avg_pct": 16.054166666666667,
+    "cpu_max_pct": 27.34,
+    "mem_avg_mib": 157.17499999999998,
+    "mem_max_mib": 161.2
+  },
+  "qdrant-2": {
+    "cpu_avg_pct": 11.183333333333335,
+    "cpu_max_pct": 17.36,
+    "mem_avg_mib": 335.5833333333333,
+    "mem_max_mib": 337.6
+  },
+  "qdrant-3": {
+    "cpu_avg_pct": 10.797500000000001,
+    "cpu_max_pct": 19.85,
+    "mem_avg_mib": 343.7583333333334,
+    "mem_max_mib": 347.2
+  }
+}
