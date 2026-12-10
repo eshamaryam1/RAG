@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 800" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+    </marker>
+    <style>
+      .box{fill:#ffffff;stroke:#334155;stroke-width:1.4;rx:8}
+      .svc{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.4}
+      .state{fill:#fef3c7;stroke:#b45309;stroke-width:1.4}
+      .ext{fill:#f1f5f9;stroke:#64748b;stroke-width:1.4;stroke-dasharray:5 3}
+      .obs{fill:#ede9fe;stroke:#6d28d9;stroke-width:1.4}
+      .t{fill:#0f172a;font-weight:600}
+      .s{fill:#475569;font-size:11.5px}
+      .h{fill:#0f172a;font-size:15px;font-weight:700}
+      .e{stroke:#334155;stroke-width:1.5;fill:none;marker-end:url(#a)}
+      .em{stroke:#94a3b8;stroke-width:1.2;fill:none;stroke-dasharray:4 3;marker-end:url(#m)}
+      .lbl{fill:#334155;font-size:11px}
+    </style>
+  </defs>
+  <rect width="1240" height="800" fill="#f8fafc"/>
+
+  <!-- zones -->
+  <rect x="16" y="16" width="420" height="560" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="32" y="42" class="h">Offline pipeline — ingestion</text>
+  <rect x="452" y="16" width="772" height="560" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="468" y="42" class="h">Online pipeline — query processing</text>
+  <rect x="16" y="592" width="1208" height="192" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="32" y="618" class="h">Observability (independently deployed)</text>
+
+  <!-- offline -->
+  <rect x="40" y="64" width="170" height="54" rx="8" class="ext"/>
+  <text x="54" y="86" class="t">Policy PDFs (data/raw)</text>
+  <text x="54" y="104" class="s">5 UBL policy wordings</text>
+  <rect x="236" y="64" width="176" height="54" rx="8" class="ext"/>
+  <text x="250" y="86" class="t">POST /ingest (upload)</text>
+  <text x="250" y="104" class="s">via API gateway</text>
+
+  <rect x="110" y="150" width="230" height="58" rx="8" class="state"/>
+  <text x="124" y="173" class="t">Redis Stream  ingest:jobs</text>
+  <text x="124" y="192" class="s">consumer group · DLQ · registry</text>
+
+  <rect x="70" y="240" width="310" height="128" rx="8" class="svc"/>
+  <text x="84" y="263" class="t">Ingestion workers  ×N</text>
+  <text x="84" y="283" class="s">1 SHA-256 dedupe / versioning</text>
+  <text x="84" y="300" class="s">2 parse: pypdf, Tesseract OCR for scanned pages</text>
+  <text x="84" y="317" class="s">3 clean, section-aware token chunking</text>
+  <text x="84" y="334" class="s">4 embed (dense + BM25) via embedding service</text>
+  <text x="84" y="351" class="s">5 upsert with deterministic IDs, retire old version</text>
+
+  <path d="M125,118 L180,150" class="e"/>
+  <path d="M324,118 L270,150" class="e"/>
+  <path d="M225,208 L225,240" class="e"/>
+
+  <!-- shared -->
+  <rect x="470" y="400" width="210" height="70" rx="8" class="svc"/>
+  <text x="484" y="424" class="t">Embedding service  ×N</text>
+  <text x="484" y="443" class="s">bge-small-en-v1.5 (ONNX)</text>
+  <text x="484" y="460" class="s">BM25 sparse · cross-encoder rerank</text>
+
+  <rect x="70" y="440" width="330" height="110" rx="8" class="state"/>
+  <text x="84" y="464" class="t">Qdrant cluster (3 nodes)</text>
+  <text x="84" y="484" class="s">3 shards × replication factor 2</text>
+  <text x="84" y="501" class="s">dense + sparse named vectors, payload indexes</text>
+  <text x="84" y="518" class="s">persistent volume per node · Raft consensus</text>
+  <text x="84" y="535" class="s">metadata: doc_id, doc_name, page, section, version</text>
+
+  <path d="M330,368 C420,380 440,420 470,430" class="e"/>
+  <text x="372" y="395" class="lbl">passages</text>
+  <path d="M225,368 L225,440" class="e"/>
+  <text x="232" y="410" class="lbl">upsert</text>
+
+  <!-- online -->
+  <rect x="1060" y="64" width="140" height="50" rx="8" class="ext"/>
+  <text x="1074" y="86" class="t">Client / Locust</text>
+  <text x="1074" y="103" class="s">POST /query</text>
+
+  <rect x="740" y="64" width="270" height="64" rx="8" class="svc"/>
+  <text x="754" y="87" class="t">API gateway (nginx)</text>
+  <text x="754" y="105" class="s">per-request round-robin · DNS re-resolve</text>
+  <text x="754" y="120" class="s">failover (next_upstream) · request IDs</text>
+  <path d="M1060,92 L1010,96" class="e"/>
+
+  <rect x="740" y="160" width="270" height="84" rx="8" class="svc"/>
+  <text x="754" y="183" class="t">Query API  ×N  (FastAPI)</text>
+  <text x="754" y="202" class="s">orchestration · abstention gate</text>
+  <text x="754" y="219" class="s">backpressure (503 + Retry-After)</text>
+  <text x="754" y="236" class="s">answer cache · async ingest enqueue</text>
+  <path d="M875,128 L875,160" class="e"/>
+
+  <rect x="500" y="276" width="220" height="84" rx="8" class="svc"/>
+  <text x="514" y="299" class="t">Retrieval service  ×N</text>
+  <text x="514" y="318" class="s">query embed → Qdrant search</text>
+  <text x="514" y="335" class="s">dense / hybrid RRF · rerank</text>
+  <text x="514" y="352" class="s">retrieval cache · Qdrant stats</text>
+
+  <rect x="900" y="276" width="300" height="84" rx="8" class="svc"/>
+  <text x="914" y="299" class="t">Generation service  ×N</text>
+  <text x="914" y="318" class="s">grounded prompt with numbered sources</text>
+  <text x="914" y="335" class="s">bounded retries · circuit breaker</text>
+  <text x="914" y="352" class="s">token + cost accounting</text>
+
+  <rect x="900" y="400" width="140" height="58" rx="8" class="ext"/>
+  <text x="914" y="424" class="t">LLM API (Groq)</text>
+  <text x="914" y="442" class="s">llama-3.1-8b-instant</text>
+  <rect x="1060" y="400" width="140" height="58" rx="8" class="ext"/>
+  <text x="1074" y="424" class="t">Mock LLM</text>
+  <text x="1074" y="442" class="s">load / fault tests</text>
+
+  <rect x="740" y="490" width="200" height="58" rx="8" class="state"/>
+  <text x="754" y="513" class="t">Redis cache</text>
+  <text x="754" y="531" class="s">embeddings · retrieval · answers</text>
+
+  <path d="M800,244 L640,276" class="e"/>
+  <text x="680" y="254" class="lbl">1 search</text>
+  <path d="M950,244 L1030,276" class="e"/>
+  <text x="1000" y="254" class="lbl">2 generate</text>
+  <path d="M590,360 L580,400" class="e"/>
+  <path d="M520,360 C430,380 400,420 380,440" class="e"/>
+  <text x="430" y="372" class="lbl">ANN search</text>
+  <path d="M990,360 L970,400" class="e"/>
+  <path d="M1100,360 L1120,400" class="em"/>
+  <path d="M700,360 L790,490" class="em"/>
+  <path d="M875,244 L860,490" class="em"/>
+  <text x="300" y="590" class="lbl" fill="#64748b"></text>
+  <text x="470" y="566" class="s">All inter-service calls go through the gateway's internal listeners (:8001 embedding, :8002 retrieval, :8003 generation, :6333 Qdrant)</text>
+
+  <!-- observability -->
+  <rect x="40" y="636" width="220" height="66" rx="8" class="obs"/>
+  <text x="54" y="660" class="t">Prometheus</text>
+  <text x="54" y="678" class="s">DNS service discovery per replica</text>
+  <text x="54" y="694" class="s">alert rules</text>
+  <rect x="280" y="636" width="200" height="66" rx="8" class="obs"/>
+  <text x="294" y="660" class="t">Alertmanager</text>
+  <text x="294" y="678" class="s">→ API webhook → Loki</text>
+  <rect x="500" y="636" width="220" height="66" rx="8" class="obs"/>
+  <text x="514" y="660" class="t">Grafana</text>
+  <text x="514" y="678" class="s">4 provisioned dashboards</text>
+  <text x="514" y="694" class="s">(optional public tunnel)</text>
+  <rect x="740" y="636" width="200" height="66" rx="8" class="obs"/>
+  <text x="754" y="660" class="t">Loki</text>
+  <text x="754" y="678" class="s">centralized JSON logs</text>
+  <rect x="960" y="636" width="240" height="66" rx="8" class="obs"/>
+  <text x="974" y="660" class="t">Grafana Alloy + cAdvisor</text>
+  <text x="974" y="678" class="s">container log shipping</text>
+  <text x="974" y="694" class="s">per-container CPU / memory</text>
+  <path d="M260,669 L280,669" class="e"/>
+  <path d="M960,669 L940,669" class="e"/>
+  <text x="40" y="740" class="s">Every service: /metrics (latency histograms, throughput, errors, tokens, cost, retrieval stats), /health, /ready,</text>
+  <text x="40" y="758" class="s">structured JSON logs with timestamp, service, instance, request_id, duration_ms, errors, retrieved document IDs — credentials redacted.</text>
+</svg>
