@@ -1,0 +1,19 @@
+route:
+  receiver: rag-webhook
+  group_by: [alertname]
+  group_wait: 10s
+  group_interval: 1m
+  repeat_interval: 1h
+
+receivers:
+  # Alerts are delivered to the API's webhook, which writes them as structured log lines
+  # (searchable in Loki/Grafana). Swap in Slack/email/PagerDuty receivers for production.
+  - name: rag-webhook
+    webhook_configs:
+      - url: http://api:8000/internal/alerts
+        send_resolved: true
+
+inhibit_rules:
+  - source_matchers: [alertname="ServiceUnavailable"]
+    target_matchers: [alertname="ServiceDown"]
+    equal: [job]

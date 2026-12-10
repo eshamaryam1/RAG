@@ -1,0 +1,46 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 10s
+  external_labels:
+    system: ragops
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ["alertmanager:9093"]
+
+# Stateless tiers are discovered through Docker's DNS (one A record per replica), so
+# every replica is scraped individually and scaling needs no config change.
+scrape_configs:
+  - job_name: api
+    dns_sd_configs: [{ names: [api], type: A, port: 8000, refresh_interval: 10s }]
+  - job_name: retrieval
+    dns_sd_configs: [{ names: [retrieval], type: A, port: 8000, refresh_interval: 10s }]
+  - job_name: embedding
+    dns_sd_configs: [{ names: [embedding], type: A, port: 8000, refresh_interval: 10s }]
+  - job_name: generation
+    dns_sd_configs: [{ names: [generation], type: A, port: 8000, refresh_interval: 10s }]
+  - job_name: ingestion
+    dns_sd_configs: [{ names: [ingestion-worker], type: A, port: 9100, refresh_interval: 10s }]
+  - job_name: mock-llm
+    dns_sd_configs: [{ names: [mock-llm], type: A, port: 8000, refresh_interval: 30s }]
+  - job_name: qdrant
+    static_configs:
+      - targets: ["qdrant-1:6333", "qdrant-2:6333", "qdrant-3:6333"]
+  - job_name: cadvisor
+    scrape_interval: 10s
+    static_configs: [{ targets: ["cadvisor:8080"] }]
+    metric_relabel_configs:
+      # keep only what the dashboards use; cAdvisor is very chatty
+      - source_labels: [__name__]
+        regex: "container_(cpu_usage_seconds_total|memory_working_set_bytes|memory_usage_bytes|network_receive_bytes_total|network_transmit_bytes_total|spec_memory_limit_bytes|spec_cpu_quota|last_seen)"
+        action: keep
+  - job_name: prometheus
+    static_configs: [{ targets: ["localhost:9090"] }]
+  - job_name: loki
+    static_configs: [{ targets: ["loki:3100"] }]
+  - job_name: alloy
+    static_configs: [{ targets: ["alloy:12345"] }]

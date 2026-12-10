@@ -1,0 +1,82 @@
+groups:
+  - name: rag-slo
+    rules:
+      - alert: RAGHighLatency
+        expr: |
+          histogram_quantile(0.95, sum by (le) (rate(rag_query_duration_seconds_bucket{outcome!="error"}[2m]))) > 8
+        for: 2m
+        labels: { severity: warning }
+        annotations:
+          summary: "P95 end-to-end query latency above 8s"
+          description: "P95 is {{ $value | humanizeDuration }} over the last 2 minutes."
+
+      - alert: RAGHighErrorRate
+        expr: |
+          sum(rate(rag_queries_total{outcome=~"error|rejected"}[2m]))
+            / clamp_min(sum(rate(rag_queries_total[2m])), 0.001) > 0.05
+        for: 2m
+        labels: { severity: critical }
+        annotations:
+          summary: "More than 5% of queries are failing or rejected"
+          description: "Error+rejection ratio is {{ $value | humanizePercentage }}."
+
+      - alert: ServiceDown
+        expr: up{job=~"api|retrieval|embedding|generation|ingestion|qdrant"} == 0
+        for: 1m
+        labels: { severity: critical }
+        annotations:
+          summary: "{{ $labels.job }} instance {{ $labels.instance }} is down"
+
+      - alert: ServiceUnavailable
+        # Fires when a whole tier has zero healthy replicas (scaled to 0 or all crashed).
+        expr: |
+          sum by (job) (up{job=~"api|retrieval|embedding|generation"}) == 0
+            or absent(up{job="api"}) or absent(up{job="retrieval"})
+            or absent(up{job="embedding"}) or absent(up{job="generation"})
+        for: 1m
+        labels: { severity: critical }
+        annotations:
+          summary: "No healthy replicas for {{ $labels.job }}"
+
+      - alert: LLMAPIFailures
+        expr: sum(rate(rag_llm_requests_total{outcome!="ok"}[5m])) > 0 or max(rag_llm_circuit_open) == 1
+        for: 1m
+        labels: { severity: warning }
+        annotations:
+          summary: "LLM API calls are failing (or circuit breaker open)"
+
+      - alert: LLMQuotaExhausted
+        expr: sum(increase(rag_llm_requests_total{outcome="quota_exhausted"}[10m])) > 0
+        labels: { severity: critical }
+        annotations:
+          summary: "LLM provider quota exhausted (daily limit): answers fail fast until the window resets"
+          description: "Generation got a quota 429 and opened its circuit breaker for the provider's Retry-After. Switch LLM_MODEL/provider or wait."
+
+      - alert: HighLLMRateLimiting
+        expr: sum(rate(rag_llm_retries_total{reason="rate_limited"}[5m])) > 0.2
+        for: 2m
+        labels: { severity: warning }
+        annotations:
+          summary: "LLM provider is rate limiting requests (429s)"
+
+  - name: rag-data
+    rules:
+      - alert: IngestionFailures
+        expr: increase(rag_ingest_failures_total[10m]) > 0
+        labels: { severity: warning }
+        annotations:
+          summary: "Ingestion failures in the last 10 minutes ({{ $labels.reason }})"
+
+      - alert: IngestionBacklog
+        expr: max(rag_ingest_queue_pending) > 20
+        for: 10m
+        labels: { severity: warning }
+        annotations:
+          summary: "Ingestion queue backlog above 20 jobs for 10 minutes"
+
+      - alert: QdrantReplicaDegraded
+        expr: max(rag_qdrant_dead_shard_replicas) > 0
+        for: 1m
+        labels: { severity: warning }
+        annotations:
+          summary: "Qdrant has dead/partial shard replicas — redundancy reduced"
