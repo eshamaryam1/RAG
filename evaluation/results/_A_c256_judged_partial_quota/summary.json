@@ -1,0 +1,60 @@
+{
+  "config": "A_c256_judged",
+  "params": {
+    "collection": "exp_c256_o10",
+    "top_k": 5
+  },
+  "judge_model": null,
+  "n_questions": 18,
+  "n_errors": 13,
+  "wall_time_s": 1138.9,
+  "ragas": {
+    "faithfulness": null,
+    "answer_relevancy": null,
+    "context_precision": null,
+    "context_recall": null,
+    "answer_correctness": null
+  },
+  "retrieval": {
+    "doc_hit_rate": 1.0,
+    "page_hit_rate": 0.9
+  },
+  "abstention": {
+    "unanswerable_correct": null,
+    "irrelevant_correct": null,
+    "answerable_false_abstention": 0.0
+  },
+  "latency_ms": {
+    "mean": 868.5311,
+    "p50": 913.6,
+    "p95": 1010.4,
+    "retrieval_mean": 127.6573,
+    "llm_mean": 691.5873
+  },
+  "tokens": {
+    "prompt_mean": 1240.4,
+    "completion_mean": 58.4
+  },
+  "cost_usd_total": 0.00613,
+  "by_category": {
+    "cross_document": {
+      "n": 1,
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "context_precision": null,
+      "context_recall": null,
+      "answer_correctness": null,
+      "abstention_rate": 0.0
+    },
+    "simple_factual": {
+      "n": 4,
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "context_precision": null,
+      "context_recall": null,
+      "answer_correctness": null,
+      "abstention_rate": 0.0
+    }
+  },
+  "judge_errors": 0
+}

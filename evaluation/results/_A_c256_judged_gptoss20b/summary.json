@@ -1,0 +1,87 @@
+{
+  "config": "A_c256_judged",
+  "params": {
+    "collection": "exp_c256_o10",
+    "top_k": 5
+  },
+  "judge_model": "openai/gpt-oss-120b",
+  "n_questions": 18,
+  "n_errors": 0,
+  "wall_time_s": 476.3,
+  "ragas": {
+    "faithfulness": 0.9531,
+    "answer_relevancy": 0.8574,
+    "context_precision": 0.6958,
+    "context_recall": 0.7,
+    "answer_correctness": 0.6802
+  },
+  "retrieval": {
+    "doc_hit_rate": 0.9531,
+    "page_hit_rate": 0.8438
+  },
+  "abstention": {
+    "unanswerable_correct": 1.0,
+    "irrelevant_correct": null,
+    "answerable_false_abstention": 0.0
+  },
+  "latency_ms": {
+    "mean": 1355.7877,
+    "p50": 1181.4,
+    "p95": 2347.3,
+    "retrieval_mean": 236.4631,
+    "llm_mean": 1033.2647
+  },
+  "tokens": {
+    "prompt_mean": 1307.9444,
+    "completion_mean": 164.0556
+  },
+  "cost_usd_total": 0.003831,
+  "by_category": {
+    "complex_conditional": {
+      "n": 4,
+      "faithfulness": 0.9375,
+      "answer_relevancy": 0.8431,
+      "context_precision": 0.7583,
+      "context_recall": 0.875,
+      "answer_correctness": 0.7507,
+      "abstention_rate": 0.0
+    },
+    "cross_document": {
+      "n": 4,
+      "faithfulness": 0.875,
+      "answer_relevancy": 0.8293,
+      "context_precision": 0.7167,
+      "context_recall": 0.3417,
+      "answer_correctness": 0.5528,
+      "abstention_rate": 0.0
+    },
+    "exclusions_limitations": {
+      "n": 2,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8348,
+      "context_precision": 0.6,
+      "context_recall": 0.1667,
+      "answer_correctness": 0.3743,
+      "abstention_rate": 0.0
+    },
+    "simple_factual": {
+      "n": 6,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8933,
+      "context_precision": 0.6722,
+      "context_recall": 1.0,
+      "answer_correctness": 0.8202,
+      "abstention_rate": 0.0
+    },
+    "unanswerable": {
+      "n": 2,
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "context_precision": null,
+      "context_recall": null,
+      "answer_correctness": null,
+      "abstention_rate": 1.0
+    }
+  },
+  "judge_errors": 0
+}

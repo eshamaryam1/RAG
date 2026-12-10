@@ -1,0 +1,96 @@
+{
+  "config": "C_c1024",
+  "params": {
+    "collection": "exp_c1024_o10",
+    "top_k": 5
+  },
+  "judge_model": null,
+  "n_questions": 61,
+  "n_errors": 0,
+  "wall_time_s": 14.3,
+  "ragas": {
+    "faithfulness": null,
+    "answer_relevancy": null,
+    "context_precision": null,
+    "context_recall": null,
+    "answer_correctness": null
+  },
+  "retrieval": {
+    "doc_hit_rate": 0.9788,
+    "page_hit_rate": 0.6422
+  },
+  "abstention": {
+    "unanswerable_correct": 0.0,
+    "irrelevant_correct": 1.0,
+    "answerable_false_abstention": 0.0
+  },
+  "latency_ms": {
+    "mean": 872.8454,
+    "p50": 862.2,
+    "p95": 1280.4,
+    "retrieval_mean": 95.7821,
+    "llm_mean": 821.1382
+  },
+  "tokens": {
+    "prompt_mean": 5433.8929,
+    "completion_mean": 120.7679
+  },
+  "cost_usd_total": 0.015756,
+  "by_category": {
+    "complex_conditional": {
+      "n": 14,
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "context_precision": null,
+      "context_recall": null,
+      "answer_correctness": null,
+      "abstention_rate": 0.0
+    },
+    "cross_document": {
+      "n": 11,
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "context_precision": null,
+      "context_recall": null,
+      "answer_correctness": null,
+      "abstention_rate": 0.0
+    },
+    "exclusions_limitations": {
+      "n": 7,
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "context_precision": null,
+      "context_recall": null,
+      "answer_correctness": null,
+      "abstention_rate": 0.0
+    },
+    "irrelevant": {
+      "n": 5,
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "context_precision": null,
+      "context_recall": null,
+      "answer_correctness": null,
+      "abstention_rate": 1.0
+    },
+    "simple_factual": {
+      "n": 19,
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "context_precision": null,
+      "context_recall": null,
+      "answer_correctness": null,
+      "abstention_rate": 0.0
+    },
+    "unanswerable": {
+      "n": 5,
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "context_precision": null,
+      "context_recall": null,
+      "answer_correctness": null,
+      "abstention_rate": 0.0
+    }
+  },
+  "judge_errors": 0
+}

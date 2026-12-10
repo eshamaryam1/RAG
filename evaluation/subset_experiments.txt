@@ -1,0 +1,23 @@
+# Stratified 18-question subset for LLM-judged parameter experiments.
+# The Groq free tier allows ~8K tokens/min per model, so judging all 61 questions for every
+# configuration is not feasible; the full set is judged for the baseline, and retrieval metrics
+# (doc/page hit rate) are computed on all 61 questions for every configuration.
+# Covers all five policies and every category.
+SF03
+SF06
+SF11
+SF13
+SF17
+SF19
+CC02
+CC05
+CC08
+CC11
+CD01
+CD06
+CD07
+CD09
+EX03
+EX06
+UA01
+UA03

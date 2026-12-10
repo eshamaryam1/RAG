@@ -1,0 +1,90 @@
+{
+  "config": "I_hybrid_judged",
+  "params": {
+    "collection": "exp_c512_o10",
+    "top_k": 5,
+    "hybrid": true
+  },
+  "judge_model": "openai/gpt-oss-120b",
+  "n_questions": 18,
+  "n_errors": 0,
+  "wall_time_s": 475.2,
+  "ragas": {
+    "faithfulness": null,
+    "answer_relevancy": null,
+    "context_precision": null,
+    "context_recall": null,
+    "answer_correctness": null
+  },
+  "retrieval": {
+    "doc_hit_rate": 0.9219,
+    "page_hit_rate": 0.8438
+  },
+  "abstention": {
+    "unanswerable_correct": 0.5,
+    "irrelevant_correct": null,
+    "answerable_false_abstention": 0.0625
+  },
+  "latency_ms": {
+    "mean": 1359.4185,
+    "p50": 1229.5,
+    "p95": 2175.5,
+    "retrieval_mean": 156.19,
+    "llm_mean": 1190.2108
+  },
+  "tokens": {
+    "prompt_mean": 2463.7778,
+    "completion_mean": 175.7222
+  },
+  "cost_usd_total": 0.04813,
+  "by_category": {
+    "complex_conditional": {
+      "n": 4,
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "context_precision": null,
+      "context_recall": null,
+      "answer_correctness": null,
+      "abstention_rate": 0.0
+    },
+    "cross_document": {
+      "n": 4,
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "context_precision": null,
+      "context_recall": null,
+      "answer_correctness": null,
+      "abstention_rate": 0.0
+    },
+    "exclusions_limitations": {
+      "n": 2,
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "context_precision": null,
+      "context_recall": null,
+      "answer_correctness": null,
+      "abstention_rate": 0.5
+    },
+    "simple_factual": {
+      "n": 6,
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "context_precision": null,
+      "context_recall": null,
+      "answer_correctness": null,
+      "abstention_rate": 0.0
+    },
+    "unanswerable": {
+      "n": 2,
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "context_precision": null,
+      "context_recall": null,
+      "answer_correctness": null,
+      "abstention_rate": 0.5
+    }
+  },
+  "judge_errors": 16,
+  "n_judged": 0,
+  "n_answerable": 16
+}
