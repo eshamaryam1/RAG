@@ -1,0 +1,9 @@
+prometheus-client==0.21.1
+redis==5.2.1
+httpx==0.28.1
+qdrant-client==1.14.2
+pypdf==5.4.0
+pypdfium2==4.30.1
+pytesseract==0.3.13
+pillow==11.2.1
+tokenizers==0.21.1
